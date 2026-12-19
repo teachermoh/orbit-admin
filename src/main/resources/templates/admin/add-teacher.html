@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Teachers')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: admin(active='teachers')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Teachers', group='People', role='ADMIN')}"></header>
+
+    <main class="content" id="content" tabindex="-1">
+      <div class="page-header">
+        <div class="page-header-copy">
+          <h1>Manage teachers</h1>
+          <p>Add, review and maintain teaching profiles and employment status.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" th:href="@{/admin/teachers/export}"><svg class="icon"><use href="#i-download"></use></svg>Export</a>
+          <button class="btn btn-primary" type="button" data-modal-open="teacherModal"><svg class="icon"><use href="#i-plus"></use></svg>Add teacher</button>
+        </div>
+      </div>
+      <section>
+         <form class="orbit-form" novalidate>
+        <input type="hidden" >
+        <div class="form-grid">
+          <div class="field full">
+            <label for="teacher-name">Full name<em>*</em></label>
+            <input id="teacher-name" type="text"  placeholder="e.g. Jane Doe" required>
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-code">Teacher code<em>*</em></label>
+            <input id="teacher-code" type="text"  placeholder="e.g. TCH-101" required>
+            <small class="field-error" data-error-for="code"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-email">Email address<em>*</em></label>
+            <input id="teacher-email" type="email"  placeholder="name@orbit.edu" required>
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-phone">Phone number</label>
+            <input id="teacher-phone" type="tel"  placeholder="+95 9 000 000 000">
+            <small class="field-error" data-error-for="phone"></small>
+          </div>
+          <div class="field full">
+            <label for="teacher-address">Address<em>*</em></label>
+            <input id="teacher-address" type="text" placeholder="House no., street, city" required>
+            <small class="field-error" data-error-for="address"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-department">Department<em>*</em></label>
+            <select id="teacher-department" th:field="*{department}" required>
+              <option value="">Select department</option>
+              <option value="IT Fundamentals">IT Fundamentals</option>
+              <option value="Information Processing">Information Processing</option>
+              <option value="Languages">Languages</option>
+              <option value="Science">Science</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="General">General</option>
+            </select>
+            <small class="field-error" data-error-for="department"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-position">Position title<em>*</em></label>
+            <input id="teacher-position" type="text"  placeholder="e.g. FE Instructor" required>
+            <small class="field-error" data-error-for="position"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-employment-type">Employment type<em>*</em></label>
+            <select id="teacher-employment-type"  required>
+              <option value="PERMANENT">Permanent</option>
+              <option value="PART_TIME">Part time</option>
+            </select>
+            <small class="field-error" data-error-for="employmentType"></small>
+          </div>
+          <div class="field">
+            <label for="teacher-status">Status<em>*</em></label>
+            <select id="teacher-status" th:field="*{status}" required>
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On leave</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+            <small class="field-error" data-error-for="status"></small>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" >Create teacher</button>
+        </div>
+      </form>
+        <!-- <form class="orbit-form" th:object="${teacherForm}" th:action="@{/admin/teachers}" method="post" novalidate>
+          <input type="hidden" th:field="*{id}">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="teacher-name">Teacher name<em>*</em></label>
+              <input id="teacher-name" type="text" th:field="*{name}" placeholder="e.g. John Doe" required>
+              <small class="field-error" data-error-for="name"></small>
+            </div>
+            <div class="field">
+              <label for="teacher-email">Email<em>*</em></label>
+              <input id="teacher-email" type="email" th:field="*{email}" placeholder="e.g. john.doe@school.com" required>
+              <small class="field-error" data-error-for="email"></small>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+            <button type="submit" class="btn btn-primary">Create teacher</button>
+          </div>
+        </form> -->
+      </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>

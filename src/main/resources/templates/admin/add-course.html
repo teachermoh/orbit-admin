@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Batches & courses')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: admin(active='batches')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Batches & courses', group='Academics', role='ADMIN')}"></header>
+
+    <main class="content" id="content" tabindex="-1">
+     <section>
+         <form class="orbit-form"  novalidate>
+        <input type="hidden" >
+        <div class="form-grid">
+          <div class="field full">
+            <label for="course-name">Course name<em>*</em></label>
+            <input id="course-name" type="text"  placeholder="e.g. Web Development" required>
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="course-room">Room<em>*</em></label>
+            <input id="course-room"  placeholder="e.g. B-203" required>
+            <small class="field-error" data-error-for="room"></small>
+          </div>
+          <div class="field">
+            <label for="course-capacity">Capacity<em>*</em></label>
+            <input id="course-capacity" type="number" min="1" step="1" placeholder="30" required>
+            <small class="field-error" data-error-for="capacity"></small>
+          </div>
+          <div class="field">
+            <label for="course-status">Status<em>*</em></label>
+            <select id="course-status"  required><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select>
+            <small class="field-error" data-error-for="status"></small>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" >Create course</button>
+        </div>
+      </form>
+     </section>
+    </main>
+
+    
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>

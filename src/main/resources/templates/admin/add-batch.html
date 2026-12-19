@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Batches & courses')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: admin(active='batches')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Batches & courses', group='Academics', role='ADMIN')}"></header>
+
+    <main class="content" id="content" tabindex="-1">
+     <section>
+        <form  class="orbit-form" >
+        <input type="hidden" >
+        <div class="form-grid">
+          <div class="field">
+            <label for="batch-name">Batch name<em>*</em></label>
+            <input id="batch-name" type="text"  placeholder="e.g. FE 2026" required>
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="batch-academic-year">Academic year<em>*</em></label>
+            <input id="batch-academic-year" type="text"  placeholder="2026–2027" required>
+            <small class="field-error" data-error-for="academicYear"></small>
+          </div>
+          <div class="field">
+            <label for="batch-start">Start date<em>*</em></label>
+            <input id="batch-start" type="date" name="startDate" required>
+            <small class="field-error" data-error-for="startDate"></small>
+          </div>
+          <div class="field">
+            <label for="batch-end">End date<em>*</em></label>
+            <input id="batch-end" type="date" name="endDate" required>
+            <small class="field-error" data-error-for="endDate"></small>
+          </div>
+          <div class="field">
+            <label for="batch-status">Status<em>*</em></label>
+            <select id="batch-status"  required><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select>
+            <small class="field-error" data-error-for="status"></small>
+          </div>
+          <div class="field full">
+            <label for="batch-description">Description</label>
+            <textarea id="batch-description" rows="3" placeholder="Short description of this academic group"></textarea>
+            <small class="field-error" data-error-for="description"></small>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" >Create batch</button>
+        </div>
+      </form>
+     </section>
+    </main>
+
+    
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>

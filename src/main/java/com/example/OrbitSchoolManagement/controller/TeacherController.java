@@ -9,4 +9,9 @@ public class TeacherController {
     public String viewTeachers() {
         return "/admin/teachers";
     }
+
+    @GetMapping("/add/teacher")
+    public String addTeacherForm() {
+        return "/admin/add-teacher";   
+    }
 }
