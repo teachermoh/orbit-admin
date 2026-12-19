@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Request history')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: teacher(active='requests')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Request history', group='Requests', role='TEACHER')}"></header>
+
+    <main class="content" id="content" tabindex="-1"><div class="page-header"><div class="page-header-copy"><h1>Request history</h1><p>Track every leave request you have submitted, including approvals and rejections.</p></div><div class="page-actions"><button class="btn btn-primary" data-action="request-leave"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg>Request leave</button></div></div>
+    <section class="stat-grid"><article class="stat-card"><div class="stat-top"><span class="stat-icon amber"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg></span></div><p class="stat-label">Pending</p><div class="stat-value">1</div><p class="stat-foot">Awaiting a decision</p></article><article class="stat-card"><div class="stat-top"><span class="stat-icon teal"><svg class="icon " aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div><p class="stat-label">Approved</p><div class="stat-value">0</div><p class="stat-foot">Successful requests</p></article><article class="stat-card"><div class="stat-top"><span class="stat-icon rose"><svg class="icon " aria-hidden="true"><use href="#i-x-circle"></use></svg></span></div><p class="stat-label">Rejected</p><div class="stat-value">0</div><p class="stat-foot">Declined requests</p></article><article class="stat-card"><div class="stat-top"><span class="stat-icon indigo"><svg class="icon " aria-hidden="true"><use href="#i-file-text"></use></svg></span></div><p class="stat-label">Total requests</p><div class="stat-value">1</div><p class="stat-foot">Leave requests submitted</p></article></section>
+    <article class="panel "><div class="panel-head"><div class="panel-title"><span class="panel-icon"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg></span><div><h2>Latest pending request</h2><p>Submitted to administration</p></div></div></div><div class="panel-body "><div class="request-progress"><div><span class="badge warning">Pending review</span><h3>Annual leave</h3><p>Dec 20, 2026 – Dec 21, 2026 · Family commitment</p></div><div class="timeline-horizontal"><div class="timeline-step done"><span></span><div><b>Submitted</b><small>23 hrs ago</small></div></div><div class="timeline-step current"><span></span><div><b>Awaiting review</b><small>With the administration</small></div></div><div class="timeline-step "><span></span><div><b>Pending</b><small>Decision pending</small></div></div></div></div></div></article>
+    <section class="panel table-panel">
+    <div class="table-head"><div class="table-title"><h2>All submitted requests</h2><p>Complete approval and rejection history</p></div></div>
+    <div class="table-controls"><label class="search-control"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><input data-table-search="teacher-requests" placeholder="Search by type, reason or status…" autocomplete="off"></label><label class="compact-control"><span>Type</span><select data-table-filter="teacher-requests" data-filter-key="kind"><option value="ALL">All request types</option><option value="LEAVE">Leave</option></select></label><label class="compact-control"><span>Status</span><select data-table-filter="teacher-requests" data-filter-key="status"><option value="ALL">ALL</option><option value="PENDING">PENDING</option><option value="APPROVED">APPROVED</option><option value="REJECTED">REJECTED</option></select></label><span class="table-count" data-table-count="teacher-requests">1 of 1 records</span></div>
+    <div class="table-wrap"><table data-table="teacher-requests"><thead><tr><th>Request</th><th>Details</th><th>Submitted</th><th>Reviewed</th><th>Status</th></tr></thead><tbody><tr data-search="leave annual leave family commitment pending" data-filter-kind="LEAVE" data-filter-status="PENDING"><td><div class="request-type"><span class="badge info">Leave</span><b>Annual leave</b></div></td><td>Dec 20, 2026 – Dec 21, 2026<small>Family commitment</small></td><td>23 hrs ago</td><td>—</td><td><span class="badge warning"><i></i>Pending</span></td></tr><tr data-empty-row="" class="hidden"><td colspan="5"><div class="inline-empty"><svg class="icon " aria-hidden="true"><use href="#i-info"></use></svg><span>You have not submitted any requests yet.</span></div></td></tr></tbody></table></div>
+    
+  </section></main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>
