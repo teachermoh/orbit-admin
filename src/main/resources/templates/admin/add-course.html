@@ -1,52 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head('Batches & courses')}"></head>
-<body>
-<div th:replace="~{fragments/icons :: sprite}"></div>
+  <head th:replace="~{fragments/head :: head('Batches & courses')}"></head>
+  <body>
+    <div th:replace="~{fragments/icons :: sprite}"></div>
 
-<div class="app-shell" id="appShell">
-  <aside th:replace="~{fragments/sidebar :: admin(active='batches')}"></aside>
-  <div class="app-main">
-    <header th:replace="~{fragments/topbar :: topbar(title='Batches & courses', group='Academics', role='ADMIN')}"></header>
+    <div class="app-shell" id="appShell">
+      <aside
+        th:replace="~{fragments/sidebar :: admin(active='batches')}"
+      ></aside>
+      <div class="app-main">
+        <header
+          th:replace="~{fragments/topbar :: topbar(title='Batches & courses', group='Academics', role='ADMIN')}"
+        ></header>
 
-    <main class="content" id="content" tabindex="-1">
-     <section>
-         <form class="orbit-form"  novalidate>
-        <input type="hidden" >
-        <div class="form-grid">
-          <div class="field full">
-            <label for="course-name">Course name<em>*</em></label>
-            <input id="course-name" type="text"  placeholder="e.g. Web Development" required>
-            <small class="field-error" data-error-for="name"></small>
-          </div>
-          <div class="field">
-            <label for="course-room">Room<em>*</em></label>
-            <input id="course-room"  placeholder="e.g. B-203" required>
-            <small class="field-error" data-error-for="room"></small>
-          </div>
-          <div class="field">
-            <label for="course-capacity">Capacity<em>*</em></label>
-            <input id="course-capacity" type="number" min="1" step="1" placeholder="30" required>
-            <small class="field-error" data-error-for="capacity"></small>
-          </div>
-          <div class="field">
-            <label for="course-status">Status<em>*</em></label>
-            <select id="course-status"  required><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select>
-            <small class="field-error" data-error-for="status"></small>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
-          <button type="submit" class="btn btn-primary" >Create course</button>
-        </div>
-      </form>
-     </section>
-    </main>
+        <main class="content" id="content" tabindex="-1">
+          <section>
+            <form
+              class="orbit-form"
+              th:action="@{/save/course}"
+              method="post"
+              novalidate
+            >
+              <input
+                type="hidden"
+                name="id"
+                th:value="${course.id !=null and course.id!=0 ?course.id:0}"
+              />
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="course-name">Course name<em>*</em></label>
+                  <input
+                    id="course-name"
+                    name="name"
+                    th:value="${course?.name}"
+                    type="text"
+                    placeholder="e.g. Web Development"
+                    required
+                  />
+                  <small class="field-error" data-error-for="name"></small>
+                </div>
+                <div class="field">
+                  <label for="course-room">Room<em>*</em></label>
+                  <input
+                    th:value="${course?.room}"
+                    id="course-room"
+                    name="room"
+                    placeholder="e.g. R-203"
+                    required
+                  />
+                  <small class="field-error" data-error-for="room"></small>
+                </div>
+                <div class="field">
+                  <label for="course-capacity">Capacity<em>*</em></label>
+                  <input
+                    th:value="${course?.capacity}"
+                    id="course-capacity"
+                    name="capacity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="30"
+                    required
+                  />
+                  <small class="field-error" data-error-for="capacity"></small>
+                </div>
+                <div class="field">
+                  <label for="course-status">Status<em>*</em></label>
+                  <select
+                    th:value="${course?.status}"
+                    id="course-status"
+                    name="status"
+                    required
+                  >
+                    <option value="ACTIVE" th:selected="${course?.status == 'ACTIVE'}">Active</option>
+                    <option value="INACTIVE" th:selected="${course?.status =='INACTIVE'}">Inactive</option>
+                  </select>
+                  <small class="field-error" data-error-for="status"></small>
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-close-modal
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  th:text="${course.id !=null and course.id!=0 ? 'Update course' : 'Create course'}"
+                >
+                  Create course
+                </button>
+              </div>
+            </form>
+          </section>
+        </main>
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+      </div>
+    </div>
 
-    
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
 
-<div th:replace="~{fragments/overlays :: confirm}"></div>
-<div th:replace="~{fragments/overlays :: toast}"></div>
-<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
-</body>
+    <div th:replace="~{fragments/overlays :: confirm}"></div>
+    <div th:replace="~{fragments/overlays :: toast}"></div>
+    <th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+  </body>
 </html>
