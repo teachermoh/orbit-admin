@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header class="topbar" th:fragment="topbar(title, group, role)">
+  <button class="icon-btn menu-button" id="menuButton" aria-label="Toggle sidebar"><svg class="icon"><use href="#i-panel-left"></use></svg></button>
+  <div class="topbar-heading">
+    <div class="breadcrumbs" id="breadcrumbs"><span th:text="${group}">Overview</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span class="current" th:text="${title}">Dashboard</span></div>
+    <h1 class="page-title" id="pageTitle" th:text="${title}">Dashboard</h1>
+  </div>
+  <form class="topbar-search" id="searchWrap" th:action="@{/search}" method="get" role="search">
+    <svg class="icon search-leading"><use href="#i-search"></use></svg>
+    <input id="globalSearch" name="q" type="search" placeholder="Search people, courses, pages…" autocomplete="off" aria-label="Search Orbit">
+    <kbd>⌘K</kbd>
+  </form>
+  <div class="topbar-actions">
+    <button class="icon-btn mobile-search-toggle" id="mobileSearchToggle" aria-label="Open search"><svg class="icon"><use href="#i-search"></use></svg></button>
+    <span class="topbar-date" id="topbarDate" th:text="${today ?: ''}"></span>
+    <a class="icon-btn notification-button" th:href="@{/notifications}" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg><em id="topNotificationBadge" th:if="${unreadCount != null and unreadCount > 0}" th:text="${unreadCount}">0</em></a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+    <div class="quick-wrap" th:if="${role == 'ADMIN'}">
+      <button class="icon-btn quick-add" id="quickAdd" type="button" aria-label="Quick actions"><svg class="icon"><use href="#i-plus"></use></svg></button>
+      <div class="dropdown menu quick-menu hidden" id="quickMenu">
+        <p class="menu-label">Quick actions</p>
+        <a class="menu-item" th:href="@{/admin/teachers}"><svg class="icon"><use href="#i-user-plus"></use></svg>Add teacher</a>
+        <a class="menu-item" th:href="@{/admin/students}"><svg class="icon"><use href="#i-graduation-cap"></use></svg>Register student</a>
+        <a class="menu-item" th:href="@{/admin/batchandcourses}"><svg class="icon"><use href="#i-layers"></use></svg>Create course</a>
+        <a class="menu-item" th:href="@{/admin/notifications}"><svg class="icon"><use href="#i-send"></use></svg>Publish announcement</a>
+      </div>
+    </div>
+    <div class="profile-wrap">
+      <button class="profile-button" id="profileButton" type="button" aria-label="Open account menu">
+        <span class="avatar" th:classappend="${' tone-' + (avatarTone ?: 'indigo')}" th:text="${initials ?: 'U'}">U</span>
+        <span class="profile-button-copy"><b th:text="${currentUser != null ? currentUser.name : 'User'}">User</b><small th:text="${role == 'ADMIN' ? 'Administrator' : (role == 'TEACHER' ? 'Teacher' : 'Student')}">Role</small></span>
+        <svg class="icon"><use href="#i-chevron-down"></use></svg>
+      </button>
+      <div class="dropdown menu profile-menu hidden" id="profileMenu">
+        <div class="menu-profile">
+          <span class="avatar" th:classappend="${' tone-' + (avatarTone ?: 'indigo')}" th:text="${initials ?: 'U'}">U</span>
+          <div><b th:text="${currentUser != null ? currentUser.name : 'User'}">User</b><small th:text="${currentUser != null ? currentUser.email : ''}">user@orbit.edu</small></div>
+        </div>
+        <div class="menu-divider"></div>
+        <a class="menu-item" th:if="${role == 'ADMIN'}" th:href="@{/admin/}"><svg class="icon"><use href="#i-grid"></use></svg>Overview</a>
+        <a class="menu-item" th:if="${role == 'TEACHER'}" th:href="@{/teacher/position}"><svg class="icon"><use href="#i-briefcase"></use></svg>Position status</a>
+        <a class="menu-item" th:if="${role == 'STUDENT'}" th:href="@{/student/profile}"><svg class="icon"><use href="#i-user"></use></svg>My profile</a>
+        <div class="menu-divider"></div>
+        <form th:action="@{/logout}" method="post"><button class="menu-item danger" type="submit"><svg class="icon"><use href="#i-log-out"></use></svg>Sign out</button></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+</body>
+</html>

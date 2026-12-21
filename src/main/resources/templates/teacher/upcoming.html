@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Upcoming courses')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: teacher(active='upcoming')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Upcoming courses', group='Teaching', role='TEACHER')}"></header>
+
+    <main class="content" id="content" tabindex="-1"><div class="page-header"><div class="page-header-copy"><h1>Upcoming courses</h1><p>Your upcoming teaching schedule, grouped by school day.</p></div><div class="page-actions"><button class="btn btn-secondary" data-view="teacher-timetable"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg>Full timetable</button></div></div>
+    <section class="stat-grid stat-grid-3"><article class="stat-card"><div class="stat-top"><span class="stat-icon indigo"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg></span></div><p class="stat-label">Upcoming sessions</p><div class="stat-value">3</div><p class="stat-foot">Across the current week</p></article><article class="stat-card"><div class="stat-top"><span class="stat-icon teal"><svg class="icon " aria-hidden="true"><use href="#i-book-open"></use></svg></span></div><p class="stat-label">Courses taught</p><div class="stat-value">2</div><p class="stat-foot">Distinct courses</p></article><article class="stat-card"><div class="stat-top"><span class="stat-icon amber"><svg class="icon " aria-hidden="true"><use href="#i-layers"></use></svg></span></div><p class="stat-label">Subjects</p><div class="stat-value">2</div><p class="stat-foot">In your teaching load</p></article></section>
+    <section class="upcoming-week"><article class="upcoming-day-card"><div class="upcoming-day-head"><span class="day-badge">Mon</span><div><h3>Monday</h3><p>2 courses</p></div></div><div class="upcoming-day-list"><div class="upcoming-session-row"><span class="upcoming-session-time">9:00 AM</span><div><b>Fundamental Technology</b><small>FE · A · Room B-203</small></div><span class="badge neutral">9:00 AM–9:45 AM</span></div><div class="upcoming-session-row"><span class="upcoming-session-time">2:00 PM</span><div><b>Fundamental Technology</b><small>FE · B · Room A-104</small></div><span class="badge neutral">2:00 PM–2:45 PM</span></div></div></article><article class="upcoming-day-card"><div class="upcoming-day-head"><span class="day-badge">Tue</span><div><h3>Tuesday</h3><p>1 course</p></div></div><div class="upcoming-day-list"><div class="upcoming-session-row"><span class="upcoming-session-time">11:00 AM</span><div><b>Programming Fundamentals</b><small>IP · A · Room B-108</small></div><span class="badge neutral">11:00 AM–11:45 AM</span></div></div></article><article class="upcoming-day-card"><div class="upcoming-day-head"><span class="day-badge">Wed</span><div><h3>Wednesday</h3><p>1 course</p></div></div><div class="upcoming-day-list"><div class="upcoming-session-row"><span class="upcoming-session-time">10:00 AM</span><div><b>Fundamental Technology</b><small>FE · B · Room A-104</small></div><span class="badge neutral">10:00 AM–10:45 AM</span></div></div></article><article class="upcoming-day-card"><div class="upcoming-day-head"><span class="day-badge">Thu</span><div><h3>Thursday</h3><p>1 course</p></div></div><div class="upcoming-day-list"><div class="upcoming-session-row"><span class="upcoming-session-time">9:00 AM</span><div><b>Fundamental Technology</b><small>FE · A · Room B-203</small></div><span class="badge neutral">9:00 AM–9:45 AM</span></div></div></article><article class="upcoming-day-card"><div class="upcoming-day-head"><span class="day-badge">Fri</span><div><h3>Friday</h3><p>2 courses</p></div></div><div class="upcoming-day-list"><div class="upcoming-session-row"><span class="upcoming-session-time">9:00 AM</span><div><b>Fundamental Technology</b><small>FE · A · Room B-203</small></div><span class="badge neutral">9:00 AM–9:45 AM</span></div><div class="upcoming-session-row"><span class="upcoming-session-time">12:30 PM</span><div><b>Programming Fundamentals</b><small>IP · A · Room B-108</small></div><span class="badge neutral">12:30 PM–1:15 PM</span></div></div></article></section></main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>

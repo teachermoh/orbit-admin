@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside class="sidebar" id="sidebar" th:fragment="admin(active)" aria-label="Admin navigation">
+  <div class="sidebar-head">
+    <a class="brand brand-light" th:href="@{/admin/}" aria-label="Orbit dashboard"><span class="brand-mark"><span class="orbit-mark"></span></span><span class="brand-word">ORBIT</span></a>
+    <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+  </div>
+  <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+    <div class="nav-section">
+      <a class="nav-item" th:classappend="${active == 'dashboard'} ? ' active'" th:href="@{/admin/}" title="Overview"><span class="nav-icon"><svg class="icon"><use href="#i-grid"></use></svg></span><span class="nav-text">Overview</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">People</p>
+      <a class="nav-item" th:classappend="${active == 'teachers'} ? ' active'" th:href="@{/admin/teachers}" title="Teachers"><span class="nav-icon"><svg class="icon"><use href="#i-users"></use></svg></span><span class="nav-text">Teachers</span></a>
+      <a class="nav-item" th:classappend="${active == 'students'} ? ' active'" th:href="@{/admin/students}" title="Students"><span class="nav-icon"><svg class="icon"><use href="#i-graduation-cap"></use></svg></span><span class="nav-text">Students</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Academics</p>
+      <a class="nav-item" th:classappend="${active == 'batches'} ? ' active'" th:href="@{/admin/batchandcourses}" title="Batches &amp; courses"><span class="nav-icon"><svg class="icon"><use href="#i-layers"></use></svg></span><span class="nav-text">Batches &amp; courses</span></a>
+      <a class="nav-item" th:classappend="${active == 'timetable'} ? ' active'" th:href="@{/admin/timetable}" title="Timetable &amp; meetings"><span class="nav-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span><span class="nav-text">Timetable &amp; meetings</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Operations</p>
+      <a class="nav-item" th:classappend="${active == 'attendance'} ? ' active'" th:href="@{/admin/attendance}" title="Attendance details"><span class="nav-icon"><svg class="icon"><use href="#i-check-square"></use></svg></span><span class="nav-text">Attendance details</span></a>
+      <a class="nav-item" th:classappend="${active == 'attendance-summary'} ? ' active'" th:href="@{/admin/attendance-summary}" title="Attendance summary"><span class="nav-icon"><svg class="icon"><use href="#i-pie-chart"></use></svg></span><span class="nav-text">Attendance summary</span></a>
+      <a class="nav-item" th:classappend="${active == 'leave'} ? ' active'" th:href="@{/admin/leave}" title="Leave"><span class="nav-icon"><svg class="icon"><use href="#i-inbox"></use></svg></span><span class="nav-text">Leave</span><span class="nav-badge" th:if="${pendingCount != null and pendingCount > 0}" th:text="${pendingCount}">0</span></a>
+      <a class="nav-item" th:classappend="${active == 'notifications'} ? ' active'" th:href="@{/admin/notifications}" title="Notifications"><span class="nav-icon"><svg class="icon"><use href="#i-bell"></use></svg></span><span class="nav-text">Notifications</span><span class="nav-badge" th:if="${unreadCount != null and unreadCount > 0}" th:text="${unreadCount}">0</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Insights</p>
+      <a class="nav-item" th:classappend="${active == 'reports'} ? ' active'" th:href="@{/admin/reports}" title="Reports &amp; exports"><span class="nav-icon"><svg class="icon"><use href="#i-file-text"></use></svg></span><span class="nav-text">Reports &amp; exports</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="sidebar-user" id="sidebarUser">
+      <a class="sidebar-user-link" th:href="@{/admin/profile}" title="Open my profile"><span class="avatar" th:classappend="${' tone-' + (avatarTone ?: 'indigo')}" th:text="${initials ?: 'A'}">A</span><span class="user-copy"><b th:text="${currentUser != null ? currentUser.name : 'Administrator'}">Administrator</b><small>Administrator</small></span></a>
+      <form th:action="@{/logout}" method="post"><button class="icon-btn sidebar-logout" type="submit" title="Sign out" aria-label="Sign out"><svg class="icon"><use href="#i-log-out"></use></svg></button></form>
+    </div>
+    <div class="sidebar-note"><svg class="icon"><use href="#i-shield"></use></svg><span>Secure role workspace</span></div>
+  </div>
+</aside>
+
+<aside class="sidebar" id="sidebar" th:fragment="teacher(active)" aria-label="Teacher navigation">
+  <div class="sidebar-head">
+    <a class="brand brand-light" th:href="@{/teacher/}" aria-label="Orbit dashboard"><span class="brand-mark"><span class="orbit-mark"></span></span><span class="brand-word">ORBIT</span></a>
+    <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+  </div>
+  <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+    <div class="nav-section">
+      <a class="nav-item" th:classappend="${active == 'dashboard'} ? ' active'" th:href="@{/teacher/}" title="Dashboard"><span class="nav-icon"><svg class="icon"><use href="#i-grid"></use></svg></span><span class="nav-text">Dashboard</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Teaching</p>
+      <a class="nav-item" th:classappend="${active == 'today'} ? ' active'" th:href="@{/teacher/today}" title="Today’s schedule"><span class="nav-icon"><svg class="icon"><use href="#i-clock"></use></svg></span><span class="nav-text">Today’s schedule</span></a>
+      <a class="nav-item" th:classappend="${active == 'upcoming'} ? ' active'" th:href="@{/teacher/upcoming}" title="Upcoming courses"><span class="nav-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span><span class="nav-text">Upcoming courses</span></a>
+      <a class="nav-item" th:classappend="${active == 'manage-attendance'} ? ' active'" th:href="@{/teacher/manage-attendance}" title="Manage attendance"><span class="nav-icon"><svg class="icon"><use href="#i-check-square"></use></svg></span><span class="nav-text">Manage attendance</span></a>
+      <a class="nav-item" th:classappend="${active == 'attendance'} ? ' active'" th:href="@{/teacher/attendance}" title="Attendance history"><span class="nav-icon"><svg class="icon"><use href="#i-bar-chart"></use></svg></span><span class="nav-text">Attendance history</span></a>
+      <a class="nav-item" th:classappend="${active == 'courses'} ? ' active'" th:href="@{/teacher/courses}" title="Courses &amp; batches"><span class="nav-icon"><svg class="icon"><use href="#i-layers"></use></svg></span><span class="nav-text">Courses &amp; batches</span></a>
+      <a class="nav-item" th:classappend="${active == 'students'} ? ' active'" th:href="@{/teacher/students}" title="My students"><span class="nav-icon"><svg class="icon"><use href="#i-users"></use></svg></span><span class="nav-text">My students</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Schedule</p>
+      <a class="nav-item" th:classappend="${active == 'timetable'} ? ' active'" th:href="@{/teacher/timetable}" title="Timetable &amp; meetings"><span class="nav-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span><span class="nav-text">Timetable &amp; meetings</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Requests</p>
+      <a class="nav-item" th:classappend="${active == 'leave'} ? ' active'" th:href="@{/teacher/leave}" title="Leave"><span class="nav-icon"><svg class="icon"><use href="#i-inbox"></use></svg></span><span class="nav-text">Leave</span></a>
+      <a class="nav-item" th:classappend="${active == 'requests'} ? ' active'" th:href="@{/teacher/requests}" title="Request history"><span class="nav-icon"><svg class="icon"><use href="#i-file-text"></use></svg></span><span class="nav-text">Request history</span></a>
+      <a class="nav-item" th:classappend="${active == 'leave-types'} ? ' active'" th:href="@{/teacher/leave-types}" title="Leave types"><span class="nav-icon"><svg class="icon"><use href="#i-info"></use></svg></span><span class="nav-text">Leave types</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Account</p>
+      <a class="nav-item" th:classappend="${active == 'position'} ? ' active'" th:href="@{/teacher/position}" title="Position status"><span class="nav-icon"><svg class="icon"><use href="#i-briefcase"></use></svg></span><span class="nav-text">Position status</span></a>
+      <a class="nav-item" th:classappend="${active == 'notifications'} ? ' active'" th:href="@{/teacher/notifications}" title="Notifications"><span class="nav-icon"><svg class="icon"><use href="#i-bell"></use></svg></span><span class="nav-text">Notifications</span><span class="nav-badge" th:if="${unreadCount != null and unreadCount > 0}" th:text="${unreadCount}">0</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="sidebar-user" id="sidebarUser">
+      <a class="sidebar-user-link" th:href="@{/teacher/position}" title="Open my profile"><span class="avatar" th:classappend="${' tone-' + (avatarTone ?: 'teal')}" th:text="${initials ?: 'T'}">T</span><span class="user-copy"><b th:text="${currentUser != null ? currentUser.name : 'Teacher'}">Teacher</b><small>Teacher</small></span></a>
+      <form th:action="@{/logout}" method="post"><button class="icon-btn sidebar-logout" type="submit" title="Sign out" aria-label="Sign out"><svg class="icon"><use href="#i-log-out"></use></svg></button></form>
+    </div>
+    <div class="sidebar-note"><svg class="icon"><use href="#i-shield"></use></svg><span>Secure role workspace</span></div>
+  </div>
+</aside>
+
+<aside class="sidebar" id="sidebar" th:fragment="student(active)" aria-label="Student navigation">
+  <div class="sidebar-head">
+    <a class="brand brand-light" th:href="@{/student/}" aria-label="Orbit dashboard"><span class="brand-mark"><span class="orbit-mark"></span></span><span class="brand-word">ORBIT</span></a>
+    <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+  </div>
+  <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+    <div class="nav-section">
+      <a class="nav-item" th:classappend="${active == 'dashboard'} ? ' active'" th:href="@{/student/}" title="Dashboard"><span class="nav-icon"><svg class="icon"><use href="#i-grid"></use></svg></span><span class="nav-text">Dashboard</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Learning</p>
+      <a class="nav-item" th:classappend="${active == 'profile'} ? ' active'" th:href="@{/student/profile}" title="My profile"><span class="nav-icon"><svg class="icon"><use href="#i-user"></use></svg></span><span class="nav-text">My profile</span></a>
+      <a class="nav-item" th:classappend="${active == 'today'} ? ' active'" th:href="@{/student/today}" title="Today’s courses"><span class="nav-icon"><svg class="icon"><use href="#i-book-open"></use></svg></span><span class="nav-text">Today’s courses</span></a>
+      <a class="nav-item" th:classappend="${active == 'attendance'} ? ' active'" th:href="@{/student/attendance}" title="My attendance"><span class="nav-icon"><svg class="icon"><use href="#i-check-square"></use></svg></span><span class="nav-text">My attendance</span></a>
+      <a class="nav-item" th:classappend="${active == 'timetable'} ? ' active'" th:href="@{/student/timetable}" title="My timetable"><span class="nav-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span><span class="nav-text">My timetable</span></a>
+    </div>
+    <div class="nav-section">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-item" th:classappend="${active == 'leave'} ? ' active'" th:href="@{/student/leave}" title="Manage leave"><span class="nav-icon"><svg class="icon"><use href="#i-inbox"></use></svg></span><span class="nav-text">Manage leave</span><span class="nav-badge" th:if="${pendingCount != null and pendingCount > 0}" th:text="${pendingCount}">0</span></a>
+      <a class="nav-item" th:classappend="${active == 'notifications'} ? ' active'" th:href="@{/student/notifications}" title="Notifications"><span class="nav-icon"><svg class="icon"><use href="#i-bell"></use></svg></span><span class="nav-text">Notifications</span><span class="nav-badge" th:if="${unreadCount != null and unreadCount > 0}" th:text="${unreadCount}">0</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="sidebar-user" id="sidebarUser">
+      <a class="sidebar-user-link" th:href="@{/student/profile}" title="Open my profile"><span class="avatar" th:classappend="${' tone-' + (avatarTone ?: 'amber')}" th:text="${initials ?: 'S'}">S</span><span class="user-copy"><b th:text="${currentUser != null ? currentUser.name : 'Student'}">Student</b><small>Student</small></span></a>
+      <form th:action="@{/logout}" method="post"><button class="icon-btn sidebar-logout" type="submit" title="Sign out" aria-label="Sign out"><svg class="icon"><use href="#i-log-out"></use></svg></button></form>
+    </div>
+    <div class="sidebar-note"><svg class="icon"><use href="#i-shield"></use></svg><span>Secure role workspace</span></div>
+  </div>
+</aside>
+
+</body>
+</html>

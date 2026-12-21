@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Courses & batches')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: teacher(active='courses')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Courses & batches', group='Teaching', role='TEACHER')}"></header>
+
+    <main class="content" id="content" tabindex="-1"><div class="page-header"><div class="page-header-copy"><h1>Courses &amp; batches</h1><p>Your assigned courses, batches, rooms and enrolled learners.</p></div><div class="page-actions"><button class="btn btn-secondary" data-view="teacher-students"><svg class="icon " aria-hidden="true"><use href="#i-users"></use></svg>View all students</button></div></div>
+    <div class="class-card-grid"><article class="class-card"><div class="class-card-top"><div class="class-card-icon"><svg class="icon " aria-hidden="true"><use href="#i-book-open"></use></svg></div><div class="class-card-tags"><span class="badge neutral">FE</span><span class="badge success">Active</span></div></div><h2>FE · A</h2><p>Fundamental Technology · Room B-203</p><div class="class-card-stats"><div><b>5</b><span>Students</span></div><div><b>9</b><span>Weekly courses</span></div><div><b>2026–2027</b><span>Academic year</span></div></div><div class="class-card-actions"><button class="btn btn-secondary btn-sm" data-view="teacher-students"><svg class="icon " aria-hidden="true"><use href="#i-users"></use></svg>Students</button><button class="btn btn-primary btn-sm" data-view="teacher-manage-attendance"><svg class="icon " aria-hidden="true"><use href="#i-check-square"></use></svg>Attendance</button></div></article></div>
+    <section class="grid grid-2"><article class="panel "><div class="panel-head"><div class="panel-title"><span class="panel-icon"><svg class="icon " aria-hidden="true"><use href="#i-layers"></use></svg></span><div><h2>Batch information</h2><p>Batches connected to your courses</p></div></div></div><div class="panel-body "><div class="batch-info-row"><span class="batch-badge"><svg class="icon " aria-hidden="true"><use href="#i-layers"></use></svg></span><div><b>FE</b><small>Fundamental Information Technology Engineer examination track.</small></div><span class="badge neutral">2026–2027</span></div></div></article><article class="panel "><div class="panel-head"><div class="panel-title"><span class="panel-icon"><svg class="icon " aria-hidden="true"><use href="#i-users"></use></svg></span><div><h2>Enrolled learners</h2><p>Course capacity at a glance</p></div></div></div><div class="panel-body "><div class="enrolment-row"><div><b>FE · A</b><small>5 of 28 seats filled</small></div><div class="progress indigo"><span style="width:18%"></span></div><span>5</span></div></div></article></section></main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>
