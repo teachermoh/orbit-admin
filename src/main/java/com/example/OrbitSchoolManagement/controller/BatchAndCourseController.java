@@ -31,6 +31,15 @@ public class BatchAndCourseController {
     public String viewBatches(Model model) {
         model.addAttribute("batches", batchRepository.findAll());
         model.addAttribute("courses", courseRepository.findAll());
+
+        //Count courses with Active status
+        long activeCourses = courseRepository.countByStatus("ACTIVE");
+        model.addAttribute("activeCourses",activeCourses);
+
+        // Sum Capacity of Active Courses
+        Long totalCapacity = courseRepository.sumCapacityByStatus("ACTIVE");
+        model.addAttribute("totalCapacity",totalCapacity);
+
         return "/admin/batchandcourses";
     }
 
