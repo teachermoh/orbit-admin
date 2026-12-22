@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Batches & courses')}"></head>
+<body>
+<div th:replace="~{fragments/icons :: sprite}"></div>
+
+<div class="app-shell" id="appShell">
+  <aside th:replace="~{fragments/sidebar :: admin(active='batches')}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/topbar :: topbar(title='Batches & courses', group='Academics', role='ADMIN')}"></header>
+
+    <main class="content" id="content" tabindex="-1">
+      <div class="page-header">
+        <div class="page-header-copy">
+          <h1>Batches &amp; courses</h1>
+          <p>Create academic batches, maintain courses, and manage rooms and capacity.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary"  th:href="@{/add/batch}"><svg class="icon"><use href="#i-plus"></use></svg>Add batch</a>
+          <a class="btn btn-primary"  th:href="@{/add/course}"><svg class="icon"><use href="#i-plus"></use></svg>Add course</a>
+        </div>
+      </div>
+
+      <section class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon indigo"><svg class="icon"><use href="#i-layers"></use></svg></span></div>
+          <p class="stat-label">Total courses</p>
+          <div class="stat-value" th:text="${courses.size() !=0 ? courses.size() : 0}">0</div>
+          <p class="stat-foot">All course records</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon teal"><svg class="icon"><use href="#i-check-circle"></use></svg></span></div>
+          <p class="stat-label">Active courses</p>
+          <div class="stat-value" th:text="${activeCourses ?: 0}">0</div>
+          <p class="stat-foot">Open for enrolment</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon amber"><svg class="icon"><use href="#i-calendar"></use></svg></span></div>
+          <p class="stat-label">Total batches</p>
+          <div class="stat-value" th:text="${batches.size() !=0 ? batches.size() : 0}">0</div>
+          <p class="stat-foot">Academic groups</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon rose"><svg class="icon"><use href="#i-users"></use></svg></span></div>
+          <p class="stat-label">Total capacity</p>
+          <div class="stat-value" th:text="${totalCapacity ?: 0}">0</div>
+          <p class="stat-foot">Seats across courses</p>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="table-head">
+          <div class="table-title"><h2>Batches</h2><p>Academic years and study groups</p></div>
+        </div>
+        <div class="table-controls">
+          <label class="search-control"><svg class="icon"><use href="#i-search"></use></svg><input data-table-search="admin-batches" placeholder="Search batches…" autocomplete="off"></label>
+          <label class="compact-control"><span>Status</span>
+            <select data-table-filter="admin-batches" data-filter-key="status">
+              <option value="">All</option>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+          </label>
+          <span class="table-count" data-table-count="admin-batches"></span>
+        </div>
+        <div class="table-wrap">
+          <table data-table="admin-batches">
+            <thead><tr><th>Batch</th><th>Academic year</th><th>Start date</th><th>End date</th><th>Status</th><th>Description</th><th></th></tr></thead>
+            <tbody>
+              <tr th:each="batch : ${batches}" th:attr="data-search=${batch.name + ' ' + (batch.academicYear ?: '') + ' ' + (batch.description ?: '')},data-status=${batch.status}">
+                <td><b th:text="${batch.name}">Batch</b></td>
+                <td th:text="${batch.academicYear}">2026–2027</td>
+                <td th:text="${batch.startDate != null ? #dates.format(batch.startDate, 'dd MMM yyyy') : '—'}">01 Jan 2026</td>
+                <td th:text="${batch.endDate != null ? #dates.format(batch.endDate, 'dd MMM yyyy') : '—'}">31 Dec 2026</td>
+                <td><span class="badge" th:classappend="${batch.status == 'ACTIVE'} ? ' teal' : ' neutral'"><i></i><span th:text="${batch.status}">ACTIVE</span></span></td>
+                <td th:text="${batch.description}">Description</td>
+                <td>
+                  <div class="row-actions">
+                    <a class="icon-btn" th:href="@{/add/batch(id=${batch.id})}" title="Edit batch" aria-label="Edit batch"><svg class="icon"><use href="#i-edit"></use></svg></a>
+                    <form th:action="@{/admin/batches/{id}/delete(id=${batch.id})}" method="get" data-confirm="Delete this batch?" data-confirm-label="Delete batch" data-confirm-tone="danger"> 
+                      <button class="icon-btn danger" type="submit" title="Delete batch" aria-label="Delete batch"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(batches)}"><td colspan="7"><div class="inline-empty"><svg class="icon"><use href="#i-info"></use></svg><span>No batches yet.</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="table-head">
+          <div class="table-title"><h2>Courses</h2><p>Rooms, capacity and availability</p></div>
+        </div>
+        <div class="table-controls">
+          <label class="search-control"><svg class="icon"><use href="#i-search"></use></svg><input data-table-search="admin-courses" placeholder="Search courses…" autocomplete="off"></label>
+          <label class="compact-control"><span>Status</span>
+            <select data-table-filter="admin-courses" data-filter-key="status"><option value="">All</option><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select>
+          </label>
+          <span class="table-count" data-table-count="admin-courses"></span>
+        </div>
+        <div class="table-wrap">
+          <table data-table="admin-courses">
+            <thead><tr><th>Course</th><th>Room</th><th>Capacity</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr th:each="course : ${courses}" th:attr="data-search=${course.name + ' ' + (course.room ?: '')},data-status=${course.status}">
+                <td><b th:text="${course.name}">Course</b></td>
+                <td th:text="${course.room}">B-203</td>
+                <td th:text="${course.capacity}">30</td>
+                <td><span class="badge" th:classappend="${course.status == 'ACTIVE'} ? ' teal' : ' neutral'"><i></i><span th:text="${course.status}">ACTIVE</span></span></td>
+                <td>
+                  <div class="row-actions">
+                    <a class="icon-btn" th:href="@{/add/course(id=${course.id})}" title="Edit course" aria-label="Edit course"><svg class="icon"><use href="#i-edit"></use></svg></a>
+                    <form th:action="@{/admin/courses/{id}/delete(id=${course.id})}" method="get" data-confirm="Delete this course?" data-confirm-label="Delete course" data-confirm-tone="danger">
+                      <button class="icon-btn danger" type="submit" title="Delete course" aria-label="Delete course"><svg class="icon"><use href="#i-trash"></use></svg></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(courses)}"><td colspan="5"><div class="inline-empty"><svg class="icon"><use href="#i-info"></use></svg><span>No courses yet.</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+
+
+<div th:replace="~{fragments/overlays :: confirm}"></div>
+<div th:replace="~{fragments/overlays :: toast}"></div>
+<th:block th:replace="~{fragments/overlays :: scripts}"></th:block>
+</body>
+</html>
