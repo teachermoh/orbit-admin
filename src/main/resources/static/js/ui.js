@@ -814,10 +814,14 @@
     $$('.status-choice', row).forEach(btn => btn.classList.toggle('active', btn.dataset.status === status));
   }
 
+  function visibleManageRows() {
+    return $$('tr[data-attendance-row]').filter(row => !row.classList.contains('hidden'));
+  }
+
   function updateManageCounts() {
     if (!$('tr[data-attendance-row]')) return;
     const counts = { PRESENT: 0, LATE: 0, ABSENT: 0 };
-    $$('tr[data-attendance-row]').forEach(row => {
+    visibleManageRows().forEach(row => {
       const active = row.querySelector('.status-choice.active');
       if (active && active.dataset.status in counts) counts[active.dataset.status] += 1;
     });
@@ -829,6 +833,17 @@
 
   function applyManageState() {
     const rows = $$('tr[data-attendance-row]');
+    const course = $('[data-ui-key="manageCourseId"]')?.value || '';
+    let visible = 0;
+    rows.forEach(row => {
+      const match = !course || row.dataset.courseId === course;
+      row.classList.toggle('hidden', !match);
+      if (match) visible += 1;
+    });
+    const empty = $('tr[data-attendance-empty]');
+    if (empty) empty.classList.toggle('hidden', visible > 0);
+    const enrolled = $('[data-att-enrolled]');
+    if (enrolled) enrolled.textContent = visible + ' enrolled';
     if (!rows.length) return;
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(attendanceStorageKey()) || 'null'); } catch (e) {}
@@ -851,7 +866,7 @@
   }
 
   function saveManageAttendance(action) {
-    const rows = $$('tr[data-attendance-row]');
+    const rows = visibleManageRows();
     if (!rows.length) return;
     const payload = {};
     rows.forEach(row => {

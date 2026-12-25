@@ -9,57 +9,26 @@
   <div class="app-main">
     <header th:replace="~{fragments/topbar :: topbar(title='Today’s courses', group='Learning', role='STUDENT')}"></header>
 
-    <main class="content" id="content" tabindex="-1"><div class="page-header"><div class="page-header-copy"><h1>Today’s courses</h1><p>Your schedule for Wednesday, Dec 16, 2026. Teacher and room details are included.</p></div><div class="page-actions"><button class="btn btn-primary" data-view="student-timetable"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg>Full timetable</button></div></div>
-    <section class="today-banner"><div><span class="eyebrow">Wednesday · FE · A</span><h2>1 course on your schedule</h2><p>Arrive a few minutes early and check the room listed for each course.</p></div><div class="today-banner-icon"><svg class="icon " aria-hidden="true"><use href="#i-book-open"></use></svg></div></section>
-    <div class="class-detail-list"><article class="class-detail-card"><div class="class-detail-time"><b>11:00 AM</b><span>11:45 AM</span></div><div class="class-detail-main"><div class="class-detail-title"><span class="subject-dot violet"></span><h3>Mathematics for IT</h3><span class="badge neutral">FE · A</span></div><div class="class-detail-meta"><span><svg class="icon " aria-hidden="true"><use href="#i-user"></use></svg>Min Khant</span><span><svg class="icon " aria-hidden="true"><use href="#i-map-pin"></use></svg>Room B-203</span><span><svg class="icon " aria-hidden="true"><use href="#i-layers"></use></svg>FE · A</span></div><div class="class-teacher-inline"><span class="avatar tone-amber ">MK</span><div><b>Min Khant</b><small>IP Instructor · min.khant@orbit.edu</small></div><button class="btn btn-ghost btn-sm" data-action="view-teacher" data-id="TCH-102">View teacher</button></div></div></article></div></main>
+    <main class="content" id="content" tabindex="-1">
+<div class="page-header"><div class="page-header-copy"><h1>Today’s courses</h1><p th:text="|Your schedule for ${longDate}. Teacher and room details are included.|">Your schedule for Wednesday, Dec 16, 2026. Teacher and room details are included.</p></div><div class="page-actions"><button class="btn btn-primary" data-view="student-timetable"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg>Full timetable</button></div></div>
+<section class="today-banner"><div><span class="eyebrow" th:text="|${dayName} · ${studentBatch != null ? studentBatch.name : 'No batch'}|">Wednesday · FE 2026</span><h2 th:text="${studentCourse != null ? '1 enrolled course' : 'No course assigned'}">1 enrolled course</h2><p th:text="${studentCourse != null ? 'Review the room and course details below.' : 'Contact the administration to assign a course and batch.'}">Review the room and course details below.</p></div><div class="today-banner-icon"><svg class="icon " aria-hidden="true"><use href="#i-book-open"></use></svg></div></section>
+<div class="class-detail-list">
+  <article class="class-detail-card" th:if="${studentCourse != null}">
+    <div class="class-detail-time"><b>Course</b><span th:text="${studentCourse.status}">ACTIVE</span></div>
+    <div class="class-detail-main">
+      <div class="class-detail-title"><span class="subject-dot violet"></span><h3 th:text="${studentCourse.name}">Mathematics for IT</h3><span class="badge neutral" th:text="${studentBatch != null ? studentBatch.name : 'No batch'}">FE 2026</span></div>
+      <div class="class-detail-meta"><span><svg class="icon " aria-hidden="true"><use href="#i-map-pin"></use></svg><span th:text="|${studentCourse.room != null and !studentCourse.room.isBlank() ? studentCourse.room : 'Room not set'}|">B-203</span></span><span><svg class="icon " aria-hidden="true"><use href="#i-users"></use></svg><span th:text="|${coursemateCount + 1} students|">5 students</span></span><span><svg class="icon " aria-hidden="true"><use href="#i-award"></use></svg><span th:text="|${studentCourse.capacity != null ? studentCourse.capacity : 0} seats|">28 seats</span></span></div>
+      <div class="class-teacher-inline"><span class="avatar tone-amber " th:text="${studentInitials}">HW</span><div><b th:text="${studentName}">Hnin Wai</b><small th:text="|${student != null ? student.code : '—'} · ${studentEmail}|">STU-201 · hnin.wai@orbit.edu</small></div><button class="btn btn-ghost btn-sm" data-view="student-profile">View profile</button></div>
+    </div>
+  </article>
+  <div class="inline-empty" th:if="${studentCourse == null}"><svg class="icon " aria-hidden="true"><use href="#i-info"></use></svg><span>No course assigned yet.</span></div>
+</div></main>
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
   </div>
 </div>
 
 <div class="sidebar-scrim" id="sidebarScrim"></div>
-
-<div class="modal-backdrop hidden" id="teacherInfoModal" role="presentation">
-  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="teacherInfoModalTitle">
-    <div class="modal-header">
-      <div>
-        <h2 id="teacherInfoModalTitle">Teacher details</h2>
-        <p>Contact and department information for your course teacher.</p>
-      </div>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
-    </div>
-    <div class="modal-content">
-      <div class="class-teacher-inline">
-        <span class="avatar tone-amber ">MK</span>
-        <div>
-          <b>Min Khant</b>
-          <small>IP Instructor · min.khant@orbit.edu</small>
-        </div>
-      </div>
-      <div class="form-grid" style="margin-top:16px">
-        <div class="field">
-          <label for="teacherInfoCode">Teacher code</label>
-          <input id="teacherInfoCode" type="text" value="TCH-102" readonly>
-        </div>
-        <div class="field">
-          <label for="teacherInfoDepartment">Department</label>
-          <input id="teacherInfoDepartment" type="text" value="Information Processing" readonly>
-        </div>
-        <div class="field">
-          <label for="teacherInfoPosition">Position</label>
-          <input id="teacherInfoPosition" type="text" value="IP Instructor" readonly>
-        </div>
-        <div class="field">
-          <label for="teacherInfoEmail">Email address</label>
-          <input id="teacherInfoEmail" type="email" value="min.khant@orbit.edu" readonly>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
-      </div>
-    </div>
-  </section>
-</div>
 
 <div th:replace="~{fragments/overlays :: confirm}"></div>
 <div th:replace="~{fragments/overlays :: toast}"></div>

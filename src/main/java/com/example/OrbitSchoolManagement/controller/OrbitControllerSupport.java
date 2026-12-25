@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
@@ -68,6 +69,40 @@ abstract class OrbitControllerSupport {
         String encoded = URLEncoder.encode(message, StandardCharsets.UTF_8);
         String uri = request.getRequestURI() == null ? "/" : request.getRequestURI();
         return "redirect:" + uri + "?filterError=" + encoded;
+    }
+
+    protected static String greeting() {
+        int hour = LocalTime.now().getHour();
+        if (hour < 12) return "Good morning";
+        if (hour < 17) return "Good afternoon";
+        return "Good evening";
+    }
+
+    protected static String firstName(String name) {
+        if (name == null) return "";
+        String trimmed = name.trim();
+        if (trimmed.isEmpty()) return "";
+        return trimmed.split("\\s+")[0];
+    }
+
+    protected static String initialsOf(String name) {
+        if (name == null || name.trim().isEmpty()) return "U";
+        String[] parts = name.trim().split("\\s+");
+        String initials = parts[0].substring(0, 1).toUpperCase(Locale.ROOT);
+        if (parts.length > 1) initials += parts[parts.length - 1].substring(0, 1).toUpperCase(Locale.ROOT);
+        return initials;
+    }
+
+    protected static String labelCase(String value) {
+        if (value == null || value.isBlank()) return "Not set";
+        String[] words = value.trim().toLowerCase(Locale.ROOT).split("_");
+        StringBuilder out = new StringBuilder();
+        for (String word : words) {
+            if (word.isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
+            out.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return out.length() == 0 ? "Not set" : out.toString();
     }
 
     protected String homeFor(String role) {

@@ -54,15 +54,13 @@
 
       <section class="panel table-panel">
         <div class="table-head">
-          <div class="table-title"><h2>Batches</h2><p>Academic years and study groups — filter by dates or find batches active on a specific day</p></div>
+          <div class="table-title"><h2>Batches</h2><p>Academic years and study groups</p></div>
         </div>
         <form class="table-controls" method="get" th:action="@{/admin/batchandcourses}">
           <!-- Preserve course panel filters when applying batch filters -->
           <input type="hidden" name="courseQ" th:if="${courseFilter.q != null}" th:value="${courseFilter.q}">
           <input type="hidden" name="courseStatus" th:each="s : ${courseFilter.status}" th:value="${s}">
           <input type="hidden" name="courseRoom" th:each="r : ${courseFilter.room}" th:value="${r}">
-          <input type="hidden" name="courseCapacityMin" th:if="${courseFilter.capacityMin != null}" th:value="${courseFilter.capacityMin}">
-          <input type="hidden" name="courseCapacityMax" th:if="${courseFilter.capacityMax != null}" th:value="${courseFilter.capacityMax}">
           <input type="hidden" name="courseSort" th:value="${courseSortParam}">
           <input type="hidden" name="courseSize" th:value="${coursePage.size}">
 
@@ -83,11 +81,6 @@
               <span class="multi-empty" th:if="${#lists.isEmpty(academicYears)}">No academic years yet</span>
             </div>
           </details>
-          <label class="compact-control"><span>Start from</span><input type="date" name="batchStartFrom" th:value="${batchFilter.startFrom != null ? batchFilter.startFrom.toString() : ''}"></label>
-          <label class="compact-control"><span>to</span><input type="date" name="batchStartTo" th:value="${batchFilter.startTo != null ? batchFilter.startTo.toString() : ''}"></label>
-          <label class="compact-control"><span>End from</span><input type="date" name="batchEndFrom" th:value="${batchFilter.endFrom != null ? batchFilter.endFrom.toString() : ''}"></label>
-          <label class="compact-control"><span>to</span><input type="date" name="batchEndTo" th:value="${batchFilter.endTo != null ? batchFilter.endTo.toString() : ''}"></label>
-          <label class="compact-control"><span>Active on</span><input type="date" name="batchActiveOn" th:value="${batchFilter.activeOn != null ? batchFilter.activeOn.toString() : ''}"></label>
           <label class="compact-control"><span>Sort</span>
             <select name="batchSort">
               <option value="id,asc" th:selected="${batchSortParam == 'id,asc'}">Newest ID</option>
@@ -151,18 +144,13 @@
 
       <section class="panel table-panel">
         <div class="table-head">
-          <div class="table-title"><h2>Courses</h2><p>Rooms, capacity and availability</p></div>
+          <div class="table-title"><h2>Courses</h2><p>Rooms, capacity and status</p></div>
         </div>
         <form class="table-controls" method="get" th:action="@{/admin/batchandcourses}">
           <!-- Preserve batch panel filters when applying course filters -->
           <input type="hidden" name="batchQ" th:if="${batchFilter.q != null}" th:value="${batchFilter.q}">
           <input type="hidden" name="batchStatus" th:each="s : ${batchFilter.status}" th:value="${s}">
           <input type="hidden" name="batchAcademicYear" th:each="y : ${batchFilter.academicYear}" th:value="${y}">
-          <input type="hidden" name="batchStartFrom" th:if="${batchFilter.startFrom != null}" th:value="${batchFilter.startFrom}">
-          <input type="hidden" name="batchStartTo" th:if="${batchFilter.startTo != null}" th:value="${batchFilter.startTo}">
-          <input type="hidden" name="batchEndFrom" th:if="${batchFilter.endFrom != null}" th:value="${batchFilter.endFrom}">
-          <input type="hidden" name="batchEndTo" th:if="${batchFilter.endTo != null}" th:value="${batchFilter.endTo}">
-          <input type="hidden" name="batchActiveOn" th:if="${batchFilter.activeOn != null}" th:value="${batchFilter.activeOn}">
           <input type="hidden" name="batchSort" th:value="${batchSortParam}">
           <input type="hidden" name="batchSize" th:value="${batchPage.size}">
 
@@ -183,8 +171,6 @@
               <span class="multi-empty" th:if="${#lists.isEmpty(rooms)}">No rooms yet</span>
             </div>
           </details>
-          <label class="compact-control"><span>Min capacity</span><input type="number" name="courseCapacityMin" min="0" step="1" th:value="${courseFilter.capacityMin}" placeholder="0"></label>
-          <label class="compact-control"><span>Max capacity</span><input type="number" name="courseCapacityMax" min="0" step="1" th:value="${courseFilter.capacityMax}" placeholder="Any"></label>
           <label class="compact-control"><span>Sort</span>
             <select name="courseSort">
               <option value="id,asc" th:selected="${courseSortParam == 'id,asc'}">Newest ID</option>

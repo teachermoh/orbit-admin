@@ -1,8 +1,11 @@
 package com.example.OrbitSchoolManagement.controller;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.stereotype.Controller;
@@ -47,8 +50,27 @@ public class AdminController extends OrbitControllerSupport {
     }
 
     @GetMapping({"/admin", "/admin/"})
-    public String dashboard(HttpSession session) {
-        return adminPage(session, "admin/index");
+    public String dashboard(HttpSession session, Model model) {
+        String denied = guard(session, "ADMIN");
+        if (denied != null) return denied;
+        List<Teacher> teacherList = store.getTeachers();
+        List<Student> studentList = store.getStudents();
+        List<Course> courseList = store.getCourses();
+        List<Batch> batchList = store.getBatches();
+        UserAccount user = sessionUser(session);
+        model.addAttribute("greeting", greeting());
+        model.addAttribute("greetingName", user != null && user.getName() != null ? user.getName() : "Administrator");
+        model.addAttribute("longDate", LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)));
+        model.addAttribute("totalTeachers", teacherList.size());
+        model.addAttribute("activeTeachers", teacherList.stream().filter(t -> "ACTIVE".equals(t.getStatus())).count());
+        model.addAttribute("partTimeTeachers", teacherList.stream().filter(t -> "PART_TIME".equals(t.getEmploymentType())).count());
+        model.addAttribute("totalStudents", studentList.size());
+        model.addAttribute("activeStudents", studentList.stream().filter(s -> "ACTIVE".equals(s.getStatus())).count());
+        model.addAttribute("totalCourses", courseList.size());
+        model.addAttribute("activeCourses", courseList.stream().filter(c -> "ACTIVE".equals(c.getStatus())).count());
+        model.addAttribute("totalBatches", batchList.size());
+        model.addAttribute("courses", courseList);
+        return "admin/index";
     }
 
     @GetMapping("/admin/profile")
@@ -483,7 +505,19 @@ public class AdminController extends OrbitControllerSupport {
     }
 
     @GetMapping("/admin/reports")
-    public String reports(HttpSession session) {
-        return adminPage(session, "admin/reports");
+    public String reports(HttpSession session, Model model) {
+        String denied = guard(session, "ADMIN");
+        if (denied != null) return denied;
+        List<Teacher> teacherList = store.getTeachers();
+        List<Student> studentList = store.getStudents();
+        List<Course> courseList = store.getCourses();
+        List<Batch> batchList = store.getBatches();
+        model.addAttribute("totalTeachers", teacherList.size());
+        model.addAttribute("totalStudents", studentList.size());
+        model.addAttribute("totalCourses", courseList.size());
+        model.addAttribute("totalBatches", batchList.size());
+        model.addAttribute("activeTeachers", teacherList.stream().filter(t -> "ACTIVE".equals(t.getStatus())).count());
+        model.addAttribute("activeStudents", studentList.stream().filter(s -> "ACTIVE".equals(s.getStatus())).count());
+        return "admin/reports";
     }
 }

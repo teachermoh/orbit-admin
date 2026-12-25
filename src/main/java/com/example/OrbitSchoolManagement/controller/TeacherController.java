@@ -1,7 +1,10 @@
 package com.example.OrbitSchoolManagement.controller;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import org.springframework.stereotype.Controller;
@@ -19,7 +22,11 @@ import com.example.OrbitSchoolManagement.filter.FilterUrls;
 import com.example.OrbitSchoolManagement.filter.PageQuery;
 import com.example.OrbitSchoolManagement.filter.PageResponse;
 import com.example.OrbitSchoolManagement.filter.StudentFilter;
+import com.example.OrbitSchoolManagement.model.Batch;
+import com.example.OrbitSchoolManagement.model.Course;
 import com.example.OrbitSchoolManagement.model.Student;
+import com.example.OrbitSchoolManagement.model.Teacher;
+import com.example.OrbitSchoolManagement.model.UserAccount;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -37,9 +44,67 @@ public class TeacherController extends OrbitControllerSupport {
         return denied != null ? denied : view;
     }
 
+    private void addTeacherPageModel(HttpSession session, Model model) {
+        UserAccount user = sessionUser(session);
+        Teacher teacher = null;
+        if (user != null && user.getTeacherId() != null) {
+            teacher = store.findTeacher(user.getTeacherId());
+        }
+        String displayName = teacher != null ? teacher.getName() : (user != null && user.getName() != null ? user.getName() : "Teacher");
+        List<Course> courses = store.getCourses();
+        List<Batch> batches = store.getBatches();
+        List<Student> students = store.getStudents();
+
+        Map<Integer, Long> counts = new LinkedHashMap<>();
+        Map<Integer, Integer> percents = new LinkedHashMap<>();
+        for (Course c : courses) {
+            long count = students.stream()
+                    .filter(s -> s.getCourse() != null && s.getCourse().getId() != null && s.getCourse().getId().equals(c.getId()))
+                    .count();
+            counts.put(c.getId(), count);
+            int capacity = c.getCapacity() == null ? 0 : c.getCapacity();
+            int percent = capacity > 0 ? (int) Math.min(100, Math.round(count * 100.0 / capacity)) : 0;
+            percents.put(c.getId(), percent);
+        }
+
+        model.addAttribute("teacher", teacher);
+        model.addAttribute("teacherName", displayName);
+        model.addAttribute("teacherFirstName", firstName(displayName));
+        model.addAttribute("teacherInitials", initialsOf(displayName));
+        model.addAttribute("teacherEmail", teacher != null && teacher.getEmail() != null && !teacher.getEmail().isBlank()
+                ? teacher.getEmail() : (user != null ? user.getEmail() : ""));
+        model.addAttribute("teacherEmploymentLabel", teacher != null ? labelCase(teacher.getEmploymentType()) : "Not set");
+        model.addAttribute("teacherStatusLabel", teacher != null ? labelCase(teacher.getStatus()) : "Active");
+        model.addAttribute("courses", courses);
+        model.addAttribute("batches", batches);
+        model.addAttribute("students", students);
+        model.addAttribute("courseCount", courses.size());
+        model.addAttribute("activeCourseCount", courses.stream().filter(c -> "ACTIVE".equals(c.getStatus())).count());
+        model.addAttribute("batchCount", batches.size());
+        model.addAttribute("studentCount", students.size());
+        model.addAttribute("activeStudentCount", students.stream().filter(s -> "ACTIVE".equals(s.getStatus())).count());
+        model.addAttribute("courseStudentCounts", counts);
+        model.addAttribute("coursePercents", percents);
+    }
+
+    private static String statusBadgeClass(String status) {
+        if ("ACTIVE".equals(status)) return "success";
+        if ("ON_LEAVE".equals(status) || "INACTIVE".equals(status)) return "warning";
+        return "neutral";
+    }
+
+    private static String courseBadgeClass(String status) {
+        return "ACTIVE".equals(status) ? "teal" : "neutral";
+    }
+
     @GetMapping({"/teacher", "/teacher/"})
-    public String dashboard(HttpSession session) {
-        return teacherPage(session, "teacher/index");
+    public String dashboard(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        model.addAttribute("greeting", greeting());
+        model.addAttribute("longDate", LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)));
+        return "teacher/index";
     }
 
     @GetMapping("/teacher/students")
@@ -106,18 +171,31 @@ public class TeacherController extends OrbitControllerSupport {
     }
 
     @GetMapping("/teacher/today")
-    public String today(HttpSession session) {
-        return teacherPage(session, "teacher/today");
+    public String today(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        model.addAttribute("longDate", LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)));
+        model.addAttribute("dayName", LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH)));
+        return "teacher/today";
     }
 
     @GetMapping("/teacher/upcoming")
-    public String upcoming(HttpSession session) {
-        return teacherPage(session, "teacher/upcoming");
+    public String upcoming(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        model.addAttribute("dayName", LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH)));
+        return "teacher/upcoming";
     }
 
     @GetMapping("/teacher/manage-attendance")
-    public String manageAttendance(HttpSession session) {
-        return teacherPage(session, "teacher/manage-attendance");
+    public String manageAttendance(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        model.addAttribute("today", LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)));
+        return "teacher/manage-attendance";
     }
 
     @GetMapping("/teacher/attendance")
@@ -126,13 +204,19 @@ public class TeacherController extends OrbitControllerSupport {
     }
 
     @GetMapping("/teacher/courses")
-    public String courses(HttpSession session) {
-        return teacherPage(session, "teacher/courses");
+    public String courses(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        return "teacher/courses";
     }
 
     @GetMapping("/teacher/timetable")
-    public String timetable(HttpSession session) {
-        return teacherPage(session, "teacher/timetable");
+    public String timetable(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        return "teacher/timetable";
     }
 
     @GetMapping("/teacher/leave")
@@ -151,8 +235,11 @@ public class TeacherController extends OrbitControllerSupport {
     }
 
     @GetMapping("/teacher/position")
-    public String position(HttpSession session) {
-        return teacherPage(session, "teacher/position");
+    public String position(HttpSession session, Model model) {
+        String denied = guard(session, "TEACHER");
+        if (denied != null) return denied;
+        addTeacherPageModel(session, model);
+        return "teacher/position";
     }
 
     @GetMapping("/teacher/notifications")
